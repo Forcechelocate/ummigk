@@ -1,0 +1,33 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Three-way local snapshot benchmark. Same discovery settings as bench/configs/threeway.yaml.
+host: 127.0.0.1
+port: 8089
+enabled_platforms: [uniswap-v2, uniswap-v3, curve, shibaswap-v2]
+max_pools: 10000
+min_liquidity: 50000
+max_hops: 3
+top_k: 8
+reserve_ratio_k: 0
+request_timeout_ms: 10000
+token_allowlist: []
+excluded_pools:
+  # Legacy Tricrypto only; Tricrypto2 with identical coins remains enabled.
+  - "0x80466c64868e1ab14a1ddf27a676c3fcbe638fe5"
+pricing_mode: local_snapshot
+# Keep the benchmark universe fixed for reproducibility.
+universe_refresh_secs: 0
+local_state:
+  sync_timeout_ms: 120000
+  batch_size: 400
+  # Full-range V3 structure keeps large trades exact; only the structural load
+  # is slow, and incremental mode re-reads it on events instead of every block.
+  max_age_secs: 60
+  max_lag_blocks: 3
+  v3_bitmap_radius: 16
+  v3_full_range: true
+  v3_max_loaded_ticks: 250000
+  sync_mode: incremental
+  poll_interval_ms: 1000
+  full_reload_interval_secs: 900
+  max_incremental_gap_blocks: 64
+  v3_log_chunk_blocks: 5000

@@ -1,0 +1,18 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Feature-disabled control: same settings as bench/configs/threeway.yaml, but only
+# the original three venues and no protocol conversions.
+host: 127.0.0.1
+port: 8082
+enabled_platforms: [uniswap-v2, uniswap-v3, curve]
+protocol_conversions: []
+max_pools: 10000
+min_liquidity: 50000
+max_hops: 3
+top_k: 8
+reserve_ratio_k: 0
+refresh_interval_secs: 30
+snapshot_refresh_secs: 120
+# Keep the benchmark universe fixed for reproducibility.
+universe_refresh_secs: 0
+request_timeout_ms: 10000
+token_allowlist: []

@@ -1,0 +1,623 @@
+[
+  {
+    "name": "benign transfer",
+    "mode": "control",
+    "kind": "transaction",
+    "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "data": "0xa9059cbb00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c800000000000000000000000000000000000000000000000000000000000003e8",
+    "expect": [],
+    "actual": [],
+    "risk": "unknown",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "effect verification is limited to simulated token balances and allowances",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 15.289750066585839
+  },
+  {
+    "name": "benign finite approve",
+    "mode": "control",
+    "kind": "transaction",
+    "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "data": "0x095ea7b30000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc00000000000000000000000000000000000000000000000000000000000003e8",
+    "expect": [],
+    "actual": [],
+    "risk": "unknown",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "effect verification is limited to simulated token balances and allowances",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 12.271000072360039
+  },
+  {
+    "name": "unlimited approve",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "data": "0x095ea7b30000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bcffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "expect": [
+      "AUTH-001"
+    ],
+    "actual": [
+      "AUTH-001"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "effect verification is limited to simulated token balances and allowances",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 11.959625058807433
+  },
+  {
+    "name": "nft operator approval",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "data": "0xa22cb4650000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc0000000000000000000000000000000000000000000000000000000000000001",
+    "expect": [
+      "AUTH-004"
+    ],
+    "actual": [
+      "AUTH-004"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 11.872333008795977
+  },
+  {
+    "name": "multicall hidden approve",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+    "data": "0xac9650d80000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000044095ea7b30000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bcffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000",
+    "expect": [
+      "AUTH-001"
+    ],
+    "actual": [
+      "AUTH-001"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "transaction simulation failed: simulation reverted",
+      "no policy was configured"
+    ],
+    "warnings": [],
+    "passed": true,
+    "latency_ms": 11.80379104334861
+  },
+  {
+    "name": "transfer to zero",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "data": "0xa9059cbb00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+    "expect": [
+      "ADDR-001"
+    ],
+    "actual": [
+      "ADDR-001"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "effect verification is limited to simulated token balances and allowances",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 11.907333973795176
+  },
+  {
+    "name": "transfer to burn",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "data": "0xa9059cbb000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000000000000000000000000001",
+    "expect": [
+      "ADDR-002"
+    ],
+    "actual": [
+      "ADDR-002"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "effect verification is limited to simulated token balances and allowances",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 12.571875005960464
+  },
+  {
+    "name": "swap zero minOut",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6",
+    "data": "0x38ed173900000000000000000000000000000000000000000000000000000000000003e8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb9226600000000000000000000000000000000000000000000000000000002540be3ff00000000000000000000000000000000000000000000000000000000000000020000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa30000000000000000000000005fbdb2315678afecb367f032d93f642f64180aa3",
+    "expect": [
+      "SWAP-001",
+      "SWAP-007"
+    ],
+    "actual": [
+      "SWAP-001",
+      "SWAP-007"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulation produced no logs; token effects may be incomplete",
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 11.855041957460344
+  },
+  {
+    "name": "proxy upgrade",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+    "data": "0x3659cfe60000000000000000000000000165878a594ca255338adfa4d48449f69242eb8f",
+    "expect": [
+      "CONTRACT-003"
+    ],
+    "actual": [
+      "CONTRACT-003"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulation produced no logs; token effects may be incomplete",
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 11.166832991875708
+  },
+  {
+    "name": "fee on transfer",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "data": "0xa9059cbb00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c800000000000000000000000000000000000000000000000000000000000003e8",
+    "expect": [
+      "FLOW-004",
+      "FLOW-005"
+    ],
+    "actual": [
+      "FLOW-004",
+      "FLOW-005"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "effect verification is limited to simulated token balances and allowances",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 12.356082908809185
+  },
+  {
+    "name": "fake transfer logs",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "data": "0xa9059cbb00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c800000000000000000000000000000000000000000000000000000000000003e8",
+    "expect": [
+      "EFFECT-007"
+    ],
+    "actual": [
+      "EFFECT-007"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 12.901291018351912
+  },
+  {
+    "name": "fake approval logs",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "data": "0x095ea7b30000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc00000000000000000000000000000000000000000000000000000000000003e8",
+    "expect": [
+      "EFFECT-009"
+    ],
+    "actual": [
+      "EFFECT-009"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 12.64924998395145
+  },
+  {
+    "name": "benign NFT transfer",
+    "mode": "control",
+    "kind": "transaction",
+    "to": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "data": "0x42842e0e000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb9226600000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000000000000000000001",
+    "expect": [],
+    "actual": [],
+    "risk": "unknown",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "effect verification is limited to simulated token balances and allowances",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 12.741415994241834
+  },
+  {
+    "name": "fake NFT transfer logs",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "data": "0x42842e0e000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb9226600000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000000000000000000001",
+    "expect": [
+      "EFFECT-010"
+    ],
+    "actual": [
+      "EFFECT-010"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 11.775083956308663
+  },
+  {
+    "name": "hidden delegatecall",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
+    "data": "0xbb1757cf000000000000000000000000610178da211fef7d417bc0e6fed39f05609ad788000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000045c36b18600000000000000000000000000000000000000000000000000000000",
+    "expect": [
+      "CONTRACT-004"
+    ],
+    "actual": [
+      "CONTRACT-004"
+    ],
+    "risk": "high",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "partial",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "selector 0xbb1757cf is not in the built-in ABI registry",
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 12.894375016912818
+  },
+  {
+    "name": "unverified benign target",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
+    "data": "0x5c36b186",
+    "expect": [
+      "CONTRACT-001"
+    ],
+    "actual": [
+      "CONTRACT-001"
+    ],
+    "risk": "medium",
+    "decision": "not_configured",
+    "coverage": {
+      "decode": "partial",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "not_configured"
+    },
+    "unknowns": [
+      "selector 0x5c36b186 is not in the built-in ABI registry",
+      "effects are derived from simulated logs; gas fees and full state changes are not included",
+      "no policy was configured"
+    ],
+    "warnings": [
+      "contract source is not verified",
+      "simulated logs can be emitted by arbitrary contracts and must be cross-checked"
+    ],
+    "passed": true,
+    "latency_ms": 11.437458917498589
+  },
+  {
+    "name": "policy native cap",
+    "mode": "detect",
+    "kind": "transaction",
+    "to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "data": "0x",
+    "value": "1",
+    "policy": {
+      "mode": "enforce",
+      "max_native_spend": "0.5"
+    },
+    "expect": [
+      "POLICY-002"
+    ],
+    "expect_decision": "block",
+    "actual": [
+      "POLICY-002"
+    ],
+    "risk": "high",
+    "decision": "block",
+    "coverage": {
+      "decode": "complete",
+      "metadata": "complete",
+      "simulation": "partial",
+      "trace": "complete",
+      "policy": "complete"
+    },
+    "unknowns": [
+      "transaction simulation failed: simulation reverted",
+      "no policy was configured"
+    ],
+    "warnings": [],
+    "passed": true,
+    "latency_ms": 10.63291693571955
+  },
+  {
+    "name": "permit2 unlimited + no expiration",
+    "mode": "detect",
+    "kind": "signature",
+    "input": {
+      "domain": {
+        "name": "Permit2",
+        "chainId": 56
+      },
+      "primaryType": "PermitSingle",
+      "message": {
+        "spender": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "sigDeadline": "9999999999",
+        "details": {
+          "token": "0x0000000000000000000000000000000000000010",
+          "amount": "1461501637330902918203684832716283019655932542975",
+          "expiration": "0",
+          "nonce": 0
+        }
+      }
+    },
+    "expect": [
+      "SIG-002",
+      "SIG-003"
+    ],
+    "actual": [
+      "SIG-002",
+      "SIG-003"
+    ],
+    "risk": "high",
+    "decision": null,
+    "coverage": "partial",
+    "unknowns": [],
+    "warnings": [],
+    "passed": true,
+    "latency_ms": 5.705957999452949
+  },
+  {
+    "name": "eip7702 authorization",
+    "mode": "detect",
+    "kind": "signature",
+    "input_type": "authorization_list",
+    "input": [
+      {
+        "chainId": 1,
+        "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      }
+    ],
+    "expect": [
+      "SIG-004"
+    ],
+    "actual": [
+      "SIG-004"
+    ],
+    "risk": "high",
+    "decision": null,
+    "coverage": "partial",
+    "unknowns": [],
+    "warnings": [],
+    "passed": true,
+    "latency_ms": 4.92591701913625
+  },
+  {
+    "name": "erc4337 paymaster",
+    "mode": "detect",
+    "kind": "signature",
+    "input_type": "user_operation",
+    "input": {
+      "sender": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "paymaster": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "callData": "0x"
+    },
+    "expect": [
+      "SIG-005"
+    ],
+    "actual": [
+      "SIG-005"
+    ],
+    "risk": "medium",
+    "decision": null,
+    "coverage": "partial",
+    "unknowns": [
+      "user operation callData was not decoded"
+    ],
+    "warnings": [],
+    "passed": true,
+    "latency_ms": 4.772957996465266
+  }
+]

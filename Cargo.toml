@@ -1,0 +1,29 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[workspace]
+members = ["crates/protocol", "crates/remote", "crates/client"]
+
+[package]
+name = "eollo"
+version = "0.1.0"
+edition = "2024"
+description = "The open capability layer between AI agents and Web3. First capability: exact-in swap quotes over MCP."
+repository = "https://github.com/ZhangPeibin/eollo"
+readme = "README.md"
+
+[dependencies]
+eollo-protocol = { path = "crates/protocol" }
+eollo-remote = { path = "crates/remote" }
+eollo-client = { path = "crates/client" }
+
+[dev-dependencies]
+alloy-primitives = { version = "1.7.3", features = ["serde"] }
+async-trait = "0.1.92"
+axum = "0.8.9"
+dotenvy = "0.15.7"
+futures = "0.3.34"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+serde_yaml = "0.9.34"
+sha3 = "0.12.0"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "signal", "time", "net", "sync", "io-util", "io-std", "process"] }
+tower = { version = "0.5.3", features = ["util"] }
